@@ -20,7 +20,7 @@ public class DbConnectionFactory
 
         return new SqlConnection(
         configuration
-        .GetConnectionString("Default")
+        .GetConnectionString("DefaultConnection")
         );
 
     }

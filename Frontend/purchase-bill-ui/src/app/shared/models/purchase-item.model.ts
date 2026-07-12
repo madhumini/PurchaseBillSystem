@@ -1,21 +1,20 @@
 export interface PurchaseItem {
 
-
-item_Name:string;
+itemName:string;
 
 batch:string;
 
-standard_Cost:number;
+standardCost:number;
 
-standard_Price:number;
+standardPrice:number;
 
 quantity:number;
 
-discount_Percentage:number;
+discount:number;
 
-total_Cost:number;
+totalCost:number;
 
-total_Selling:number;
+totalSelling:number;
 
 
 }

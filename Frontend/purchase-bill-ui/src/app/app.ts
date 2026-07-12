@@ -4,6 +4,7 @@ import { LoadingComponent } from './shared/components/loading/loading';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet,LoadingComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'

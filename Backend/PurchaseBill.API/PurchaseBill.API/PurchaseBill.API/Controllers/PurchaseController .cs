@@ -10,18 +10,42 @@ namespace PurchaseBill.API.Controllers;
 [Authorize]
 public class PurchaseController : ControllerBase
 {
-    private readonly IPurchaseService _purchaseService;
+    private readonly IPurchaseRepository _purchaseService;
 
-    public PurchaseController(IPurchaseService purchaseService)
+    public PurchaseController(IPurchaseRepository purchaseService)
     {
         _purchaseService = purchaseService;
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddPurchase(PurchaseRequestDto request)
+    public async Task<IActionResult> AddPurchase(PurchaseRequest request)
     {
-        var result = await _purchaseService.AddPurchase(request);
+        var result = await _purchaseService.AddPurchaseAsync(request);
 
         return Ok(result);
+    }
+    [HttpGet("summary")]
+
+    [Authorize]
+
+    public async Task<IActionResult> Summary()
+    {
+
+
+        var result =
+        await _purchaseService.GetSummary();
+
+
+
+        return Ok(new
+        {
+
+            success = true,
+
+            data = result
+
+        });
+
+
     }
 }

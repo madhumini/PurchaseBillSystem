@@ -1,8 +1,8 @@
 ﻿using Dapper;
 using System.Data;
 
-public class LocationRepository
-       
+public class LocationRepository: ILocationRepository
+
 {
 
     private readonly DbConnectionFactory factory;
@@ -16,8 +16,8 @@ public class LocationRepository
 
 
 
-    public async Task<List<LocationDto>> GetLocations(
-    int userId)
+    public async Task<List<Location>> GetLocations(
+    )
     {
 
 
@@ -25,14 +25,9 @@ public class LocationRepository
 
 
         return (
-        await con.QueryAsync<LocationDto>(
+        await con.QueryAsync<Location>(
 
-        "SP_GetUserLocations",
-
-        new
-        {
-            UserId = userId
-        },
+        "SP_GetLocations",
 
         commandType:
         CommandType.StoredProcedure

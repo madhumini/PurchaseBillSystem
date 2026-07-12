@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PurchaseBill.Application.Interfaces;
+using PurchaseBill.Domain;
 
 namespace PurchaseBill.API.Controllers
 {
@@ -10,11 +12,11 @@ public class AuthController : ControllerBase
     {
 
 
-        private readonly IAuthService service;
+        private readonly IAuthRepository service;
 
 
         public AuthController(
-        IAuthService service)
+        IAuthRepository service)
         {
             this.service = service;
         }
@@ -24,7 +26,7 @@ public class AuthController : ControllerBase
         [HttpPost("login")]
 
         public async Task<IActionResult> Login(
-        LoginRequestDto request)
+        LoginRequest request)
         {
 
 

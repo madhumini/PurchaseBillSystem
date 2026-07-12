@@ -1,8 +1,11 @@
-﻿public interface IAuthService
-{
+﻿using PurchaseBill.Application.DTOs;
+using PurchaseBill.Domain;
 
-    Task<LoginResponseDto> Login(
-    LoginRequestDto request
-    );
+namespace PurchaseBill.Application.Interfaces;
+
+public interface IAuthRepository
+{
+  
+    Task<LoginResponse> Login(LoginRequest request);
 
 }

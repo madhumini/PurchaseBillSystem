@@ -1,0 +1,137 @@
+<div class="container mt-4">
+  <h3>Purchase Bill</h3>
+
+  <div class="card shadow p-4">
+    <form [formGroup]="purchaseForm">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label> Item </label>
+
+          <input list="items" class="form-control" formControlName="item_Name" />
+
+          <datalist id="items">
+            <option *ngFor="let item of itemList" [value]="item"></option>
+          </datalist>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label> Batch </label>
+
+          <select class="form-select" formControlName="batch">
+            <option value="">Select Location</option>
+
+            <option *ngFor="let loc of locations" [value]="loc.location_Name">
+              {{ loc.location_Name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label> Quantity </label>
+
+          <input type="number" class="form-control" formControlName="quantity" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label> Standard Cost </label>
+
+          <input type="number" class="form-control" formControlName="standard_Cost" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label> Standard Price </label>
+
+          <input type="number" class="form-control" formControlName="standard_Price" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label> Discount % </label>
+
+          <input type="number" class="form-control" formControlName="discount_Percentage" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" (click)="addItem()">Add</button>
+    </form>
+  </div>
+
+  <br />
+
+  <div class="card shadow p-3">
+    <h5>Items</h5>
+
+    <table class="table table-bordered">
+      <thead class="table-primary">
+        <tr>
+          <th>Item</th>
+
+          <th>Batch</th>
+
+          <th>Qty</th>
+
+          <th>Total Cost</th>
+
+          <th>Total Selling</th>
+
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items; let i = index">
+          <td>
+            {{ item.itemName }}
+          </td>
+
+          <td>
+            {{ item.batch }}
+          </td>
+
+          <td>
+            {{ item.quantity }}
+          </td>
+
+          <td>
+            {{ item.totalCost }}
+          </td>
+
+          <td>
+            {{ item.totalSelling }}
+          </td>
+
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="removeItem(i)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt-3 p-3">
+    <h5>Summary</h5>
+
+    <p>
+      Total Items :
+      <b>{{ totalItems }}</b>
+    </p>
+
+    <p>
+      Total Quantity :
+      <b>{{ totalQuantity }}</b>
+    </p>
+
+    <p>
+      Total Cost :
+      <b>{{ totalCost }}</b>
+    </p>
+
+    <p>
+      Total Selling :
+      <b>{{ totalSelling }}</b>
+    </p>
+
+    <button class="btn btn-success" (click)="save()">Save Purchase</button>
+  </div>
+</div>

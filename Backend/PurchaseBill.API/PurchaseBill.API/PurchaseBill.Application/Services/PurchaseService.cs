@@ -3,7 +3,7 @@ using PurchaseBill.Application.Interfaces;
 
 namespace PurchaseBill.Application.Services;
 
-public class PurchaseService : IPurchaseService
+public class PurchaseService : IPurchaseRepository
 {
     private readonly IPurchaseRepository _purchaseRepository;
 
@@ -12,7 +12,7 @@ public class PurchaseService : IPurchaseService
         _purchaseRepository = purchaseRepository;
     }
 
-    public async Task<bool> AddPurchaseAsync(PurchaseRequestDto request)
+    public async Task<bool> AddPurchaseAsync(PurchaseRequest request)
     {
         // Business Validation
 
@@ -34,5 +34,11 @@ public class PurchaseService : IPurchaseService
         }
 
         return await _purchaseRepository.AddPurchaseAsync(request);
+    }
+
+
+    public Task<object> GetSummary()
+    {
+        throw new NotImplementedException();
     }
 }
