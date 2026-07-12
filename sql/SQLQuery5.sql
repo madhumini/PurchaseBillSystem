@@ -1,0 +1,16 @@
+CREATE TABLE Users
+(
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+
+
+    Email VARCHAR(100) NOT NULL,
+
+
+    Last_Login DATETIME NULL,
+
+
+    Created_Date DATETIME DEFAULT GETDATE()
+
+);
+
+GO
