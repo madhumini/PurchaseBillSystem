@@ -1,7 +1,8 @@
-﻿namespace PurchaseBill.Application
+﻿public class LocationDto
 {
-    public class Class1
-    {
 
-    }
+    public string Location_Code { get; set; }
+
+    public string Location_Name { get; set; }
+
 }

@@ -1,7 +1,12 @@
-﻿namespace PurchaseBill.Application
+﻿public class LoginResponseDto
 {
-    public class Class1
-    {
 
-    }
+    public bool Success { get; set; }
+
+    public string Token { get; set; }
+
+    public int UserId { get; set; }
+
+    public List<LocationDto> Locations { get; set; }
+
 }

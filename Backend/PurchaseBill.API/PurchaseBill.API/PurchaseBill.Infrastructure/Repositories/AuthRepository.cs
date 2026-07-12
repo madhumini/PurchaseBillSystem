@@ -1,12 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PurchaseBill.Infrastructure.Repositories
+﻿
+public class AuthRepository 
 {
-    internal class LocationRepository
+
+    private readonly DbConnectionFactory factory;
+
+
+    public AuthRepository(
+    DbConnectionFactory factory)
     {
+        this.factory = factory;
     }
+
+
+
+    public async Task<int> SaveLocations(
+    string email,
+    List<LocationDto> locations)
+    {
+
+
+        using var con = factory.Create();
+
+
+        // Dapper SP call here
+
+
+        return 1;
+
+    }
+
+
 }

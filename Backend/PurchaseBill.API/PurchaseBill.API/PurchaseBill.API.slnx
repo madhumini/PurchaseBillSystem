@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="PurchaseBill.API/PurchaseBill.API.csproj" />
+  <Project Path="PurchaseBill.Application/PurchaseBill.Application.csproj" />
+  <Project Path="PurchaseBill.Domain/PurchaseBill.Domain.csproj" />
+  <Project Path="PurchaseBill.Infrastructure/PurchaseBill.Infrastructure.csproj" />
 </Solution>

@@ -1,8 +1,8 @@
-﻿public interface ILocationService
+﻿using PurchaseBill.Application.DTOs;
+
+namespace PurchaseBill.Application.Interfaces;
+
+public interface IPurchaseService
 {
-
-    Task<List<LocationDto>> GetUserLocations(
-    int userId
-    );
-
+    Task<bool> AddPurchaseAsync(PurchaseRequestDto request);
 }
